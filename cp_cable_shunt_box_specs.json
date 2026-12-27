@@ -1,0 +1,114 @@
+{
+  "tool": "Cathodic Protection DC Cable Voltage-Drop, Anode Shunt Junction Box & Stray-Current Bonding Calculator",
+  "standards": [
+    "ISO 15589-1",
+    "EN 50162",
+    "IEC 60228"
+  ],
+  "supply_scope": "Anode junction boxes, bonding boxes, CP cables, and test stations are supplied under Supplier role strictly to buyer-approved circuit diagrams for non-hazardous industrial zones.",
+  "cables": [
+    {
+      "mm2": 6,
+      "awg": "10 AWG",
+      "r20_ohm_km": 3.08,
+      "insul": "XLPE/PVC",
+      "gross_kg_100m": 8.4
+    },
+    {
+      "mm2": 10,
+      "awg": "8 AWG",
+      "r20_ohm_km": 1.83,
+      "insul": "PVDF/HMWPE",
+      "gross_kg_100m": 13.2
+    },
+    {
+      "mm2": 16,
+      "awg": "6 AWG",
+      "r20_ohm_km": 1.15,
+      "insul": "PVDF/HMWPE",
+      "gross_kg_100m": 19.8
+    },
+    {
+      "mm2": 25,
+      "awg": "4 AWG",
+      "r20_ohm_km": 0.727,
+      "insul": "XLPE/PVC",
+      "gross_kg_100m": 29.5
+    },
+    {
+      "mm2": 35,
+      "awg": "2 AWG",
+      "r20_ohm_km": 0.524,
+      "insul": "XLPE/PVC",
+      "gross_kg_100m": 40.2
+    },
+    {
+      "mm2": 50,
+      "awg": "1/0 AWG",
+      "r20_ohm_km": 0.387,
+      "insul": "XLPE/PVC",
+      "gross_kg_100m": 55.6
+    },
+    {
+      "mm2": 70,
+      "awg": "2/0 AWG",
+      "r20_ohm_km": 0.268,
+      "insul": "XLPE/PVC",
+      "gross_kg_100m": 76.4
+    },
+    {
+      "mm2": 95,
+      "awg": "3/0 AWG",
+      "r20_ohm_km": 0.193,
+      "insul": "XLPE/PVC",
+      "gross_kg_100m": 103.0
+    }
+  ],
+  "boxes": [
+    {
+      "sku": "CP-AJB-06-SS",
+      "name": "6-Channel Anode Shunt Junction Box (316L Stainless Enclosure, Copper Busbar & 50 mV Shunts)",
+      "role": "Supplier (Built to Buyer-Approved Wiring Diagram)",
+      "channels": 6,
+      "max_bus_a": 60,
+      "gross_kg": 18.5,
+      "url": "https://www.cathprocp.com/junction-bonding-boxes.html"
+    },
+    {
+      "sku": "CP-AJB-12-SS",
+      "name": "12-Channel Deep-Well / Tank-Farm Anode Shunt Junction Box (316L Stainless, Copper Busbar & Shunts)",
+      "role": "Supplier (Built to Buyer-Approved Wiring Diagram)",
+      "channels": 12,
+      "max_bus_a": 120,
+      "gross_kg": 27.0,
+      "url": "https://www.cathprocp.com/junction-bonding-boxes.html"
+    },
+    {
+      "sku": "CP-AJB-16-GRP",
+      "name": "16-Channel GRP Anode Header Distribution Box (Electrolytic Copper Busbar, Shunts & Balancing Terminals)",
+      "role": "Supplier (Built to Buyer-Approved Wiring Diagram)",
+      "channels": 16,
+      "max_bus_a": 160,
+      "gross_kg": 24.5,
+      "url": "https://www.cathprocp.com/junction-bonding-boxes.html"
+    },
+    {
+      "sku": "CP-SBB-04-SS",
+      "name": "4-Way Pipeline Stray-Current Drainage & Interference Bonding Box (Reversible Shunts & Resistor Links)",
+      "role": "Supplier (Built to Buyer-Approved Wiring Diagram)",
+      "channels": 4,
+      "max_bus_a": 100,
+      "gross_kg": 19.0,
+      "url": "https://www.cathprocp.com/guides/anode-shunt-junction-box-and-stray-current-bonding-box-sizing.html"
+    },
+    {
+      "sku": "CP-TS-08-CS",
+      "name": "8-Terminal Pipeline CP Monitoring Test Station (Removable Links & Measuring Shunt)",
+      "role": "Supplier (Standard Non-Hazardous Industrial Post)",
+      "channels": 8,
+      "max_bus_a": 30,
+      "gross_kg": 14.2,
+      "url": "https://www.cathprocp.com/cathodic-protection-test-stations.html"
+    }
+  ]
+}

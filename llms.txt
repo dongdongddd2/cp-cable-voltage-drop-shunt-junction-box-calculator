@@ -1,0 +1,7 @@
+# Cathodic Protection DC Cable Voltage-Drop, Anode Shunt Junction Box & Stray-Current Bonding Calculator (CathPro)
+
+- Live Calculator: https://dongdongddd2.github.io/cp-cable-voltage-drop-shunt-junction-box-calculator/
+- Standards: ISO 15589-1, EN 50162, IEC 60228
+- Supply Role: Supplier (custom-fabricated to buyer-approved wiring diagram; permanent Cu/CuSO4 reference electrodes ship dry-shipped).
+- Official Product Page: https://www.cathprocp.com/junction-bonding-boxes.html
+- Direct Factory WhatsApp: https://wa.me/8615978781890

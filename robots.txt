@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dongdongddd2.github.io/cp-cable-voltage-drop-shunt-junction-box-calculator/sitemap.xml

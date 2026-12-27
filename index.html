@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cathodic Protection DC Cable Voltage-Drop, Anode Shunt Junction Box &amp; Stray-Current Bonding Calculator (ISO 15589-1 / EN 50162 / IEC 60228) | CathPro</title>
+  <meta name="description" content="Calculate DC positive/negative header cable IR voltage drop (IEC 60228 temperature-corrected copper resistance), multi-string anode shunt thermal derating, balancing resistor wattage, electrolytic copper busbar cross-section, and EN 50162 stray-current drainage bonding MTO.">
+  <link rel="canonical" href="https://dongdongddd2.github.io/cp-cable-voltage-drop-shunt-junction-box-calculator/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Cathodic Protection DC Cable Voltage-Drop & Anode Shunt Junction Box Calculator",
+    "inLanguage": "en",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --navy: #0a1b30;
+      --navy-2: #153154;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --target-size: 28px;
+      --radius: 10px;
+    }
+    @media (pointer: coarse) { :root { --target-size: 44px; } }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; overflow-wrap: break-word; }
+    :where(a, code) { overflow-wrap: anywhere; }
+    h1, h2, h3 { text-wrap: balance; margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    :where(button, select, input, .btn) { min-block-size: var(--target-size); font-size: 1rem; }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #f8fafc; padding: 1.5rem 1rem 1.7rem; border-bottom: 3px solid #38bdf8; }
+    .wrap { max-inline-size: 1280px; margin-inline: auto; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; margin-block-end: 1rem; }
+    .badge-row, .nav-links { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .chip { font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); color: #bae6fd; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; }
+    .nav-links a.wa-top { background: #16a34a; border-color: #22c55e; color: #fff; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.36rem, 2.45vw, 2rem); line-height: 1.25; margin-block-end: 0.55rem; }
+    .hero p { color: #cbd5e1; max-inline-size: 980px; margin-block: 0 0.85rem; font-size: 0.95rem; }
+    .scope-banner { background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(125, 211, 252, 0.35); border-inline-start: 4px solid #38bdf8; padding: 0.75rem 0.95rem; border-radius: 8px; font-size: 0.83rem; color: #e2e8f0; }
+    main { padding: 1.25rem 1rem 2.5rem; }
+    .preset-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin-block-end: 1.2rem; }
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+    .preset-btn { text-align: left; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 8px; padding: 0.65rem 0.8rem; cursor: pointer; }
+    .preset-btn strong { display: block; font-size: 0.88rem; color: var(--ink); margin-block-end: 0.2rem; }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .preset-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    @media (min-width: 980px) { .grid-main { grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); } }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+    .card h2 { font-size: 1.08rem; margin-block-end: 0.85rem; padding-block-end: 0.5rem; border-block-end: 1px solid #e2e8f0; }
+    fieldset { border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem; margin: 0 0 0.9rem; min-inline-size: 0; }
+    legend { font-size: 0.82rem; font-weight: 700; color: var(--navy-2); padding-inline: 0.35rem; }
+    .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.7rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; min-inline-size: 0; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: #1e293b; }
+    .field input, .field select { inline-size: 100%; padding: 0.48rem 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; color: var(--ink); }
+    .field small { font-size: 0.74rem; color: var(--muted); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-block-end: 1rem; }
+    .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; background: #f8fafc; }
+    .kpi.gov { background: var(--green-soft); border-color: #86efac; border-inline-start: 4px solid var(--green); }
+    .kpi.warn { background: var(--amber-soft); border-color: #fcd34d; border-inline-start: 4px solid var(--amber); }
+    .kpi-lbl { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-size: 1.36rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-block: 0.2rem; }
+    .kpi-sub { font-size: 0.78rem; color: #334155; }
+    .audit-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.84rem; margin-block-end: 1rem; }
+    .cta-panel { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: var(--radius); padding: 1rem; margin-block-end: 1.1rem; }
+    .cta-panel h3 { font-size: 1.02rem; color: #14532d; margin-block-end: 0.35rem; }
+    .cta-panel p { font-size: 0.86rem; color: #166534; margin-block: 0 0.75rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1rem; border-radius: 7px; font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-wa { background: #15803d; color: #fff; flex: 1 1 250px; }
+    .btn-dark { background: var(--navy); color: #fff; flex: 1 1 190px; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #94a3b8; flex: 1 1 150px; }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; border: 1px solid var(--line); border-radius: 8px; }
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.84rem;
+      --label-2: "Supply Role & Configuration";
+      --label-3: "Channels / Bus Rating";
+      --label-4: "Unit Gross (kg)";
+    }
+    caption { text-align: left; padding: 0.65rem 0.8rem; font-weight: 700; background: #f8fafc; border-block-end: 1px solid var(--line); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--navy); color: #fff; }
+    th, td { padding: 0.6rem 0.75rem; text-align: left; border-block-end: 1px solid #e2e8f0; }
+    tbody th { position: sticky; inset-inline-start: 0; background: #fff; font-weight: 700; }
+    tbody tr.active-tr th, tbody tr.active-tr td { background: #e0f2fe; }
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.65rem; border: 1px solid var(--line); border-radius: 8px; }
+      tbody th { position: static; background: #f1f5f9; border-radius: 8px 8px 0 0; }
+      td::before { font-weight: 700; color: var(--muted); }
+      td:nth-child(2)::before { content: var(--label-2) ": "; }
+      td:nth-child(3)::before { content: var(--label-3) ": "; }
+      td:nth-child(4)::before { content: var(--label-4) ": "; }
+    }
+    .footer-links { margin-block-start: 1.5rem; padding-block-start: 1rem; border-block-start: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: space-between; }
+    .footer-links a { color: #0369a1; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="badge-row">
+          <span class="chip">ISO 15589-1 · EN 50162 · IEC 60228 Copper IR Drop</span>
+          <span class="chip">Header Cables · Anode Shunt Junction Boxes · Stray-Current Bonding</span>
+        </div>
+        <nav class="nav-links" aria-label="CathPro technical links">
+          <a href="https://dongdongddd2.github.io/">All CP Calculators</a>
+          <a href="https://www.cathprocp.com/junction-bonding-boxes.html">Junction &amp; Bonding Boxes</a>
+          <a href="https://www.cathprocp.com/cp-cables-splice-welding-materials.html">CP Cables</a>
+          <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html">CP Test Stations</a>
+          <a id="waTopBtn" class="wa-top" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20CP%20cables%20and%20anode%20shunt%20junction%20boxes">WhatsApp +86 159 7878 1890</a>
+        </nav>
+      </div>
+      <h1>Cathodic Protection DC Cable Voltage-Drop, Multi-String Anode Shunt Junction Box &amp; Stray-Current Bonding Calculator</h1>
+      <p>Verifies positive/negative DC header cable IR drop (IEC 60228 temperature-compensated copper resistance), sizes electrolytic copper busbars (&le; 1.5 A/mm²), 50 mV manganin measuring shunts (2&times; thermal derating), and string balancing resistors across ICCP groundbeds, tank farms, and EN 50162 stray-current drainage bonds.</p>
+      <div class="scope-banner">
+        <strong>Supply Role &amp; Fabrication Boundary:</strong> Anode shunt boxes, stray-current bonding boxes, CP header/tail cables, and monitoring test stations are supplied under <strong>Supplier</strong> role strictly to buyer-approved circuit diagrams (electrolytic copper busbars, terminals, calibrated manganin shunts, and standard industrial cable glands for non-hazardous zones; permanent <code>Cu/CuSO4</code> reference electrodes ship in <strong>dry-shipped</strong> state). All shipment quantities report <strong>Complete Gross Weight (kg)</strong> in fumigation-free plywood crates (&le; 1,500 kg gross/crate).
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="preset-box" aria-label="CP DC circuit presets">
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="deepwell" aria-pressed="true">
+          <strong>1. 10-Anode Deep-Well ICCP Groundbed + 280 m Header Run</strong>
+          <span>45 A total DC · 35 mm² XLPE/PVC header · 10 mm² PVDF/HMWPE tails</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="tankfarm" aria-pressed="false">
+          <strong>2. 14-Zone Storage Tank Bottom MMO Distribution Box</strong>
+          <span>84 A total DC · 70 mm² header (160 m) · CP-AJB-16-GRP</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="stray" aria-pressed="false">
+          <strong>3. EN 50162 Pipeline Crossing Stray-Current Bonding Box</strong>
+          <span>32 A peak drainage · 25 mm² bond cable (95 m) · CP-SBB-04-SS</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="galvanic" aria-pressed="false">
+          <strong>4. Low-Driving-Voltage Galvanic Anode Header (&le; 50 mV Drop)</strong>
+          <span>2.4 A across 6 anodes · 45 m run · 16 mm² copper</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <form id="cbForm" class="card" onsubmit="return false;">
+        <h2>1. DC Circuit Current, Run Length &amp; String Layout</h2>
+
+        <fieldset>
+          <legend>DC Header Loop &amp; Temperature</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="cbItot">Total DC Loop Current I_total (A)</label>
+              <input id="cbItot" type="number" min="0.2" max="400" step="0.5" value="45">
+            </div>
+            <div class="field">
+              <label for="cbLenM">One-Way Header Distance L (m)</label>
+              <input id="cbLenM" type="number" min="5" max="3000" step="5" value="280">
+              <small>Loop = positive + negative drain</small>
+            </div>
+            <div class="field">
+              <label for="cbMm2">Trial Header Copper Cross-Section</label>
+              <select id="cbMm2">
+                <option value="6">6 mm² (~10 AWG · 3.08 Ω/km)</option>
+                <option value="10">10 mm² (~8 AWG · 1.83 Ω/km)</option>
+                <option value="16">16 mm² (~6 AWG · 1.15 Ω/km)</option>
+                <option value="25">25 mm² (~4 AWG · 0.727 Ω/km)</option>
+                <option value="35" selected>35 mm² (~2 AWG · 0.524 Ω/km)</option>
+                <option value="50">50 mm² (~1/0 AWG · 0.387 Ω/km)</option>
+                <option value="70">70 mm² (~2/0 AWG · 0.268 Ω/km)</option>
+                <option value="95">95 mm² (~3/0 AWG · 0.193 Ω/km)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cbTempC">Conductor Operating Temp (°C)</label>
+              <input id="cbTempC" type="number" min="0" max="75" step="1" value="38">
+            </div>
+            <div class="field">
+              <label for="cbMaxVd">Max Allowable Cable IR Drop (V)</label>
+              <input id="cbMaxVd" type="number" min="0.03" max="10" step="0.05" value="1.50">
+              <small>ICCP: 1.0-2.0 V · Galvanic: 0.05 V</small>
+            </div>
+            <div class="field">
+              <label for="cbTailLen">Avg Individual Anode Tail Length (m)</label>
+              <input id="cbTailLen" type="number" min="5" max="300" step="5" value="95">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Shunt Junction / Bonding Box Channels</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="cbStrings">Active Anode / Bond Channels N</label>
+              <input id="cbStrings" type="number" min="1" max="32" step="1" value="10">
+            </div>
+            <div class="field">
+              <label for="cbTrimV">Max String Balancing Trim ΔV_trim (V)</label>
+              <input id="cbTrimV" type="number" min="0" max="6" step="0.2" value="1.2">
+              <small>0 V if no series resistor needed</small>
+            </div>
+            <div class="field" style="grid-column: 1 / -1">
+              <label for="cbPort">Delivery Basis / Destination Port</label>
+              <select id="cbPort">
+                <option value="CIF Dammam / Jebel Ali / Sohar / Kuwait" selected>CIF Arabian Gulf (Dammam / Jebel Ali / Sohar)</option>
+                <option value="CIF Rotterdam / Antwerp / Genoa / Houston">CIF Europe / Americas</option>
+                <option value="CIF Singapore / Port Klang / Jakarta / Laem Chabang">CIF Southeast Asia</option>
+                <option value="FOB Qingdao Port, China">FOB Qingdao Port, China</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="card" aria-labelledby="cbResH">
+        <h2 id="cbResH">2. Cable IR Drop, Copper Busbar &amp; Shunt Box MTO</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi gov" id="ck1Box">
+            <div class="kpi-lbl">Loop Cable IR Drop</div>
+            <div class="kpi-val" id="ck1V">—</div>
+            <div class="kpi-sub" id="ck1S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Recommended Copper Size</div>
+            <div class="kpi-val" id="ck2V">—</div>
+            <div class="kpi-sub" id="ck2S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Junction / Bonding Box</div>
+            <div class="kpi-val" id="ck3V">—</div>
+            <div class="kpi-sub" id="ck3S">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">Total Package Gross</div>
+            <div class="kpi-val" id="ck4V">—</div>
+            <div class="kpi-sub" id="ck4S">—</div>
+          </div>
+        </div>
+
+        <div class="audit-note" id="cbAudit"></div>
+
+        <div class="cta-panel">
+          <h3>3. Request Consolidated Cable &amp; Shunt Box MTO Quote (1-Click WhatsApp)</h3>
+          <p id="cbCtaTxt"></p>
+          <div class="btn-row">
+            <a id="cbWaBtn" class="btn btn-wa" href="https://wa.me/8615978781890?text=Hello" target="_blank" rel="noopener">WhatsApp Factory Quote (+86 159 7878 1890)</a>
+            <a id="cbSpecBtn" class="btn btn-dark" href="https://www.cathprocp.com/junction-bonding-boxes.html" target="_blank" rel="noopener">Junction &amp; Bonding Boxes</a>
+            <button type="button" id="cbCsvBtn" class="btn btn-outline">Export MTO (.CSV)</button>
+            <a id="cbMailBtn" class="btn btn-outline" href="mailto:sales@cathprocp.com">Email Wiring MTO</a>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cbCap" class="table-wrapper">
+          <table>
+            <caption id="cbCap">4. Standard CathPro Shunt Junction Boxes, Bonding Boxes &amp; Test Stations (Supplier Role)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model SKU</th>
+                <th scope="col">Supply Role &amp; Configuration</th>
+                <th scope="col">Channels / Bus Rating</th>
+                <th scope="col">Unit Gross</th>
+              </tr>
+            </thead>
+            <tbody id="cbBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer-links">
+      <div>CathPro (Jiaozuo Huayu Magnesium Co., Ltd.) · Consolidated Cathodic Protection Anodes, Cables &amp; Shunt Boxes</div>
+      <div>
+        <a href="https://www.cathprocp.com/junction-bonding-boxes.html">Junction &amp; Bonding Boxes</a> ·
+        <a href="https://www.cathprocp.com/cp-cables-splice-welding-materials.html">CP Cables</a> ·
+        <a href="https://www.cathprocp.com/cathodic-protection-test-stations.html">CP Test Stations</a> ·
+        <a href="https://www.cathprocp.com/cu-cuso4-reference-electrodes.html">Dry-Shipped Cu/CuSO4 Electrodes</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const CABLES = [{"mm2": 6, "awg": "10 AWG", "r20_ohm_km": 3.08, "insul": "XLPE/PVC", "gross_kg_100m": 8.4}, {"mm2": 10, "awg": "8 AWG", "r20_ohm_km": 1.83, "insul": "PVDF/HMWPE", "gross_kg_100m": 13.2}, {"mm2": 16, "awg": "6 AWG", "r20_ohm_km": 1.15, "insul": "PVDF/HMWPE", "gross_kg_100m": 19.8}, {"mm2": 25, "awg": "4 AWG", "r20_ohm_km": 0.727, "insul": "XLPE/PVC", "gross_kg_100m": 29.5}, {"mm2": 35, "awg": "2 AWG", "r20_ohm_km": 0.524, "insul": "XLPE/PVC", "gross_kg_100m": 40.2}, {"mm2": 50, "awg": "1/0 AWG", "r20_ohm_km": 0.387, "insul": "XLPE/PVC", "gross_kg_100m": 55.6}, {"mm2": 70, "awg": "2/0 AWG", "r20_ohm_km": 0.268, "insul": "XLPE/PVC", "gross_kg_100m": 76.4}, {"mm2": 95, "awg": "3/0 AWG", "r20_ohm_km": 0.193, "insul": "XLPE/PVC", "gross_kg_100m": 103.0}];
+    const BOXES = [{"sku": "CP-AJB-06-SS", "name": "6-Channel Anode Shunt Junction Box (316L Stainless Enclosure, Copper Busbar & 50 mV Shunts)", "role": "Supplier (Built to Buyer-Approved Wiring Diagram)", "channels": 6, "max_bus_a": 60, "gross_kg": 18.5, "url": "https://www.cathprocp.com/junction-bonding-boxes.html"}, {"sku": "CP-AJB-12-SS", "name": "12-Channel Deep-Well / Tank-Farm Anode Shunt Junction Box (316L Stainless, Copper Busbar & Shunts)", "role": "Supplier (Built to Buyer-Approved Wiring Diagram)", "channels": 12, "max_bus_a": 120, "gross_kg": 27.0, "url": "https://www.cathprocp.com/junction-bonding-boxes.html"}, {"sku": "CP-AJB-16-GRP", "name": "16-Channel GRP Anode Header Distribution Box (Electrolytic Copper Busbar, Shunts & Balancing Terminals)", "role": "Supplier (Built to Buyer-Approved Wiring Diagram)", "channels": 16, "max_bus_a": 160, "gross_kg": 24.5, "url": "https://www.cathprocp.com/junction-bonding-boxes.html"}, {"sku": "CP-SBB-04-SS", "name": "4-Way Pipeline Stray-Current Drainage & Interference Bonding Box (Reversible Shunts & Resistor Links)", "role": "Supplier (Built to Buyer-Approved Wiring Diagram)", "channels": 4, "max_bus_a": 100, "gross_kg": 19.0, "url": "https://www.cathprocp.com/guides/anode-shunt-junction-box-and-stray-current-bonding-box-sizing.html"}, {"sku": "CP-TS-08-CS", "name": "8-Terminal Pipeline CP Monitoring Test Station (Removable Links & Measuring Shunt)", "role": "Supplier (Standard Non-Hazardous Industrial Post)", "channels": 8, "max_bus_a": 30, "gross_kg": 14.2, "url": "https://www.cathprocp.com/cathodic-protection-test-stations.html"}];
+    const PRESETS = {
+      deepwell: { iTot: 45,  lenM: 280, mm2: "35", tempC: 38, maxVd: 1.50, tailLen: 95,  strings: 10, trimV: 1.2 },
+      tankfarm: { iTot: 84,  lenM: 160, mm2: "70", tempC: 42, maxVd: 1.20, tailLen: 45,  strings: 14, trimV: 0.8 },
+      stray:    { iTot: 32,  lenM: 95,  mm2: "25", tempC: 32, maxVd: 0.45, tailLen: 25,  strings: 4,  trimV: 0.6 },
+      galvanic: { iTot: 2.4, lenM: 45,  mm2: "16", tempC: 25, maxVd: 0.05, tailLen: 15,  strings: 6,  trimV: 0.0 }
+    };
+
+    let lastCb = null;
+
+    function recalcCb() {
+      const iTot = Math.max(0.1, Number(document.getElementById("cbItot").value) || 20);
+      const lenM = Math.max(5, Number(document.getElementById("cbLenM").value) || 100);
+      const mm2 = Number(document.getElementById("cbMm2").value) || 35;
+      const tempC = Number(document.getElementById("cbTempC").value) || 35;
+      const maxVd = Math.max(0.02, Number(document.getElementById("cbMaxVd").value) || 1.5);
+      const tailLen = Math.max(5, Number(document.getElementById("cbTailLen").value) || 50);
+      const nCh = Math.max(1, Math.round(Number(document.getElementById("cbStrings").value) || 8));
+      const trimV = Math.max(0, Number(document.getElementById("cbTrimV").value) || 0);
+      const port = document.getElementById("cbPort").value;
+
+      const tFactor = 1 + 0.00393 * (tempC - 20);
+      const loopKm = (2 * lenM) / 1000;
+      const trialCab = CABLES.find(c => c.mm2 === mm2) || CABLES[4];
+      const rLoopTrial = trialCab.r20_ohm_km * tFactor * loopKm;
+      const vdTrial = iTot * rLoopTrial;
+      const passVd = vdTrial <= maxVd;
+
+      let recCab = CABLES[CABLES.length - 1];
+      for (const c of CABLES) {
+        if (iTot * c.r20_ohm_km * tFactor * loopKm <= maxVd) {
+          recCab = c;
+          break;
+        }
+      }
+      const govCab = recCab.mm2 > trialCab.mm2 ? recCab : trialCab;
+      const vdGov = iTot * govCab.r20_ohm_km * tFactor * loopKm;
+
+      // Per-channel current, shunt rating (>= 1.5x peak), resistor rating (>= 2.5x dissipation), copper busbar
+      const iChPeak = (iTot / nCh) * 1.35;
+      const shuntRatingA = iChPeak <= 5 ? 10 : (iChPeak <= 12 ? 20 : (iChPeak <= 25 ? 50 : 100));
+      const rTrimOhm = trimV > 0 ? (trimV / Math.max(0.2, iTot / nCh)) : 0;
+      const pDissW = (iTot / nCh) * trimV;
+      const pRatedW = trimV > 0 ? Math.ceil((pDissW * 2.5) / 25) * 25 : 0;
+
+      const minBusMm2 = Math.max(75, Math.ceil(iTot / 1.2));
+      const busSpec = minBusMm2 <= 100 ? "25 × 4 mm (100 mm² Cu)" : (minBusMm2 <= 150 ? "30 × 5 mm (150 mm² Cu)" : "40 × 6 mm (240 mm² Cu)");
+
+      // Select box SKU & quantity
+      let box = BOXES[0];
+      if (nCh <= 4 && trimV > 0 && lenM <= 120) box = BOXES[3];
+      else if (nCh <= 6) box = BOXES[0];
+      else if (nCh <= 12) box = BOXES[1];
+      else box = BOXES[2];
+      const boxQty = Math.max(1, Math.ceil(nCh / box.channels));
+
+      // Header cable length (+8% routing slack) + PVDF/HMWPE 10 mm2 anode tail cable
+      const headerMeters = Math.ceil(2 * lenM * 1.08);
+      const tailCab = CABLES[1]; // 10 mm2 PVDF/HMWPE
+      const tailMeters = Math.ceil(nCh * tailLen * 1.05);
+      const dryRefQty = Math.max(2, boxQty * 2);
+
+      const totGross = boxQty * box.gross_kg + (headerMeters / 100) * govCab.gross_kg_100m + (tailMeters / 100) * tailCab.gross_kg_100m + dryRefQty * 1.4;
+      const crates = Math.max(1, Math.ceil(totGross / 1500));
+
+      document.getElementById("ck1Box").className = passVd ? "kpi gov" : "kpi warn";
+      document.getElementById("ck1V").textContent = `${vdTrial.toFixed(2)} V`;
+      document.getElementById("ck1S").textContent = passVd
+        ? `PASS (<= ${maxVd.toFixed(2)} V on ${trialCab.mm2} mm²)`
+        : `EXCEEDS ${maxVd.toFixed(2)} V — auto-upsized to ${govCab.mm2} mm² (${vdGov.toFixed(2)} V)`;
+
+      document.getElementById("ck2V").textContent = `${govCab.mm2} mm²`;
+      document.getElementById("ck2S").textContent = `${govCab.awg} ${govCab.insul} · ${headerMeters} m loop`;
+      document.getElementById("ck3V").textContent = `${boxQty} × ${box.sku}`;
+      document.getElementById("ck3S").textContent = `${busSpec} · ${shuntRatingA}A/50mV shunts`;
+      document.getElementById("ck4V").textContent = `${totGross.toFixed(1)} kg`;
+      document.getElementById("ck4S").textContent = `Incl. ${tailMeters} m 10 mm² tails · ${crates} crate(s)`;
+
+      document.getElementById("cbAudit").innerHTML =
+        `<strong>Electrical &amp; Thermal Verification (ISO 15589-1 / IEC 60228):</strong> At ${tempC} °C, loop cable resistance (${2*lenM} m of ${govCab.mm2} mm² Cu) = <strong>${(govCab.r20_ohm_km * tFactor * loopKm).toFixed(3)} Ω</strong> (IR drop <strong>${vdGov.toFixed(2)} V</strong>, power loss ${(iTot * vdGov).toFixed(1)} W). ` +
+        `Each channel carries ${(iTot/nCh).toFixed(2)} A nominal (${shuntRatingA} A / 50 mV manganin shunt` +
+        (pRatedW > 0 ? ` + ${rTrimOhm.toFixed(2)} Ω / ${pRatedW} W wire-wound balancing resistor at 2.5× thermal derating` : ``) + `).`;
+
+      document.getElementById("cbBody").innerHTML = BOXES.map(x => `
+        <tr class="${x.sku === box.sku ? 'active-tr' : ''}">
+          <th scope="row"><a href="${x.url}" target="_blank" rel="noopener">${x.sku}</a></th>
+          <td><strong>${x.role}</strong><br><span style="color:#475569;font-size:0.79rem">${x.name}</span></td>
+          <td>${x.channels} channels · &le; ${x.max_bus_a} A Cu busbar</td>
+          <td><strong>${x.gross_kg.toFixed(1)} kg</strong></td>
+        </tr>
+      `).join("");
+
+      const msg = `Hello CathPro, please quote CP DC cable & shunt junction box package (Supplier role, built to buyer-approved wiring schematic): ${box.sku} x ${boxQty} pcs (${busSpec}, ${shuntRatingA}A/50mV shunts${pRatedW > 0 ? ', ' + rTrimOhm.toFixed(2) + ' Ohm/' + pRatedW + 'W resistors' : ''}) + ${govCab.mm2} mm2 ${govCab.insul} header cable x ${headerMeters} m + 10 mm2 PVDF/HMWPE anode tail cable x ${tailMeters} m + ${dryRefQty} pcs dry-shipped permanent Cu/CuSO4 reference electrodes (Total gross weight: ${totGross.toFixed(1)} kg in ${crates} fumigation-free plywood crate(s) <=1,500 kg). Delivery: ${port}.`;
+      document.getElementById("cbCtaTxt").textContent = msg;
+      const wa = `https://wa.me/8615978781890?text=${encodeURIComponent(msg)}`;
+      document.getElementById("cbWaBtn").href = wa;
+      document.getElementById("waTopBtn").href = wa;
+      document.getElementById("cbSpecBtn").href = box.url;
+      document.getElementById("cbMailBtn").href = `mailto:sales@cathprocp.com?subject=${encodeURIComponent('CP Cable & Shunt Junction Box MTO RFQ - ' + box.sku)}&body=${encodeURIComponent(msg)}`;
+
+      lastCb = { box, boxQty, govCab, headerMeters, tailMeters, dryRefQty, totGross, crates, port };
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("cbItot").value = p.iTot;
+        document.getElementById("cbLenM").value = p.lenM;
+        document.getElementById("cbMm2").value = p.mm2;
+        document.getElementById("cbTempC").value = p.tempC;
+        document.getElementById("cbMaxVd").value = p.maxVd;
+        document.getElementById("cbTailLen").value = p.tailLen;
+        document.getElementById("cbStrings").value = p.strings;
+        document.getElementById("cbTrimV").value = p.trimV;
+        recalcCb();
+      });
+    });
+
+    document.getElementById("cbForm").addEventListener("input", recalcCb);
+    document.getElementById("cbForm").addEventListener("change", recalcCb);
+    document.getElementById("cbCsvBtn").addEventListener("click", () => {
+      if (!lastCb) return;
+      const csv = [
+        "Item,Specification,Quantity,Unit,Supply_Role,Package_Gross_kg,Delivery",
+        `${lastCb.box.sku},"${lastCb.box.name}",${lastCb.boxQty},pcs,Supplier,${lastCb.totGross.toFixed(1)},"${lastCb.port}"`,
+        `CP-CAB-${lastCb.govCab.mm2},"${lastCb.govCab.mm2} mm2 ${lastCb.govCab.insul} DC Header Cable",${lastCb.headerMeters},m,Supplier,-,"${lastCb.port}"`,
+        `CP-CAB-10-PVDF,"10 mm2 PVDF/HMWPE Anode Tail Cable",${lastCb.tailMeters},m,Supplier,-,"${lastCb.port}"`,
+        `CP-REF-CSE-DRY,"Permanent Cu/CuSO4 Reference Electrode (Dry-Shipped)",${lastCb.dryRefQty},pcs,Supplier,-,"${lastCb.port}"`
+      ].join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `CathPro_Cable_Shunt_Box_MTO_${lastCb.box.sku}.csv`;
+      a.click();
+    });
+
+    recalcCb();
+  </script>
+</body>
+</html>
